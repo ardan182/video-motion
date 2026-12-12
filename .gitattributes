@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+# Keep launchers usable on the OS they belong to.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.command text eol=lf
+
+*.png binary
+*.ico binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.mp3 binary
+*.wav binary
+*.ttf binary
+*.exe binary
+*.dll binary
+*.zip binary

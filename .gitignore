@@ -1,0 +1,19 @@
+node_modules
+out
+dist
+*.log
+.DS_Store
+.env
+.env.*
+
+# Local app data / build leftovers
+*.db
+*.db-journal
+*.db-wal
+*.tsbuildinfo
+Thumbs.db
+Desktop.ini
+
+# whisper.cpp binaries are fetched with `npm run fetch:whisper` (see scripts/fetch-whisper.mjs)
+resources/whisper/*.exe
+resources/whisper/*.dll
