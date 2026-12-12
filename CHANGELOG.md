@@ -19,6 +19,7 @@ Cara menaikkan versi ada di [docs/pengembangan.md](docs/pengembangan.md#versi-da
   roadmap M0–M5, strategi kualitas, risiko, serta aturan lisensi dan kontribusi.
 - PRD kini wajib dibaca dan diperbarui setiap melanjutkan proyek (tercatat di `AGENTS.md` dan `CLAUDE.md`).
 - README menjelaskan status lisensi (belum ada LICENSE, hak cipta dipertahankan) dan cara mengunduh binary Whisper.
+- PRD: mencatat FR-21 browser bridge (Google Flow, Nexa, Muse, Gemini Canvas) sebagai pola kerja berikutnya — extension Chrome lokal Bang Story + WebSocket `127.0.0.1`, opt-in, dengan spike BL-036 lebih dulu.
 
 ## [1.0.0] - 2026-10-02
 

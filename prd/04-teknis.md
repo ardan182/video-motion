@@ -144,6 +144,7 @@ src/main/providers/
   registry.ts                  # daftar penyedia + pilih berdasarkan konfigurasi proyek
   higgsfield.ts                # implementasi yang ada (dipindah dari services/)
   comfyui.ts                   # lokal: gambar/video via HTTP ke ComfyUI
+  browser-bridge.ts            # lokal: WebSocket 127.0.0.1 ke extension Chrome (Flow/Nexa/Muse, FR-21)
   piper.ts                     # TTS lokal
   openai-compatible.ts         # LLM (sudah ada di services/llm.ts)
 ```

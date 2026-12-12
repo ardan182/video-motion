@@ -144,5 +144,6 @@ npm run typecheck dan npm run build.
 
 | Tanggal | Versi | Perubahan |
 |---|---|---|
+| 2026-12-13 | 1.2 | Menambahkan FR-21 browser bridge: extension Chrome lokal membuka Google Flow, Nexa, Muse, dan Gemini Canvas share (pola kerja sama seperti PLANET STORY, implementasi baru milik Bang Story). Backlog BL-036 (spike Flow) & BL-037 (penuh), risiko R-16, pertanyaan Q-11. |
 | 2026-12-12 | 1.1 | Repo publik dibuat di `github.com/ardan182/video-motion`. Binary whisper.cpp dikeluarkan dari repo (`npm run fetch:whisper`), lisensi ditunda (Q-01), BL-001 jadi sebagian. |
 | 2026-12-12 | 1.0 | PRD pertama: analisa kode v1.0.0, requirement FR-01–FR-20, NFR-01–NFR-10, roadmap M0–M5, risk register, aturan kontribusi & lisensi. |

@@ -54,6 +54,7 @@ suara → caption → editor → MP4.
 | FR-18 | **Distribusi** | Installer Windows, macOS, Linux AppImage, auto-update, portable, diagnostics bundle | in-progress | P2 | M4 |
 | FR-19 | **i18n & a11y** | UI Indonesia + Inggris, navigasi keyboard, kontras, caption bisa dimatikan | planned | P2 | M4 |
 | FR-20 | **Publikasi YouTube** | OAuth, unggah, metadata, thumbnail, jadwal | planned | P3 | M5 |
+| FR-21 | **Browser bridge (Flow/Nexa/Muse)** | Extension Chrome lokal + WebSocket `127.0.0.1`: buka Google Flow, Nexa, Muse, Gemini Canvas; isi prompt, unggah referensi/lembar karakter, klik Generate, pantau, unduh ke proyek. Opt-in, akun milik pengguna | planned | P2 | M2/M3 |
 
 ### 2.2 Detail requirement yang perlu diperjelas
 
@@ -108,6 +109,28 @@ Acceptance:
 - UI hanya menampilkan penyedia yang dikonfigurasi dan tersedia.
 - Estimasi biaya tetap ada; penyedia lokal menampilkan "0 kredit".
 - Tidak ada penambahan cabang `if (provider === 'higgsfield')` di renderer.
+
+#### FR-21 — Browser bridge: Flow, Nexa, Muse
+
+Pola kerja yang dicatat dari PLANET STORY (versi komersial pendahulu yang dikembangkan lebih dulu; kesepakatan kerja sama sudah ada): aplikasi desktop menjalankan server WebSocket lokal, extension Chrome di browser pengguna membuka/mengendalikan tab penyedia web, lalu hasilnya diunduh kembali ke proyek. Kemungkinan cara kerja Bang Story ke depan sama — dengan extension, nama, kode, dan aset **baru milik Bang Story** (clean-room: pola & alur boleh sama, kode/teks/logo PLANET STORY tidak disalin).
+
+Penyedia web yang dibuka lewat bridge:
+
+- **Google Flow** (`flow.google.com` / `labs.google/fx`) — video; tab harus terbuka dan sudah login di Chrome pengguna sendiri (profil terpisah milik aplikasi pernah ditolak Flow sebagai "unusual activity").
+- **Gemini Canvas share** (`gemini.google.com/share/...`) — gambar & naskah lewat mini-app Canvas milik Bang Story yang mengekspos fungsi gambar/teks; extension mencari frame tersebut.
+- **Nexa** (`nexabot.id`) — video dan suara narasi, bila diizinkan pengguna.
+- **Muse** (`muse.ai`) — video, bila diizinkan pengguna.
+
+Mekanika bridge (pola, bukan salinan): server hanya di `127.0.0.1` dengan token sesi; DOM adapter mengisi prompt, slider durasi, dan file input unggahan; klik yang diabaikan situs untuk klik sintetis dikirim sebagai klik tepercaya (CDP/`chrome.debugger`); hasil diunduh lewat mekanisme download browser ke folder proyek.
+
+Acceptance:
+- Fitur opt-in dengan peringatan jelas soal otomasi UI, risiko perubahan halaman penyedia, dan risiko akun ditandai penyedia.
+- Aplikasi tidak menyimpan kredensial/sesi Google, Nexa, atau Muse milik pengguna; sesi tetap di Chrome pengguna.
+- Bridge hanya menerima perintah dari proses lokal dengan token sesi; tidak terbuka ke jaringan.
+- Tab tertutup atau elemen halaman tidak ditemukan menghasilkan pesan yang bisa ditindaklanjuti, bukan hang diam-diam.
+- Hasil (video/gambar/audio) masuk sebagai aset proyek lewat jalur `repo.ts`/event yang sudah ada; UI Storyboard tidak bercabang per penyedia.
+- Higgsfield API tetap menjadi jalur default; bridge adalah penyedia tambahan di bawah FR-16.
+- Mulai dengan spike 1 klip di Flow sebelum menjanjikan Nexa/Muse/Gemini Canvas (lihat BL-036/BL-037).
 
 ---
 

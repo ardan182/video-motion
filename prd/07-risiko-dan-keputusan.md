@@ -24,6 +24,7 @@ keputusan penting beserta alasannya. Tambahkan entri baru di akhir; jangan mengh
 | R-13 | Voice cloning / impersonasi | Masalah etika & hukum | Rendah | Larangan impersonasi, persetujuan, ToS | Produk |
 | R-14 | Disk penuh saat render/generate | File rusak | Sedang | Cek ruang, tulis atomik, bersihkan tmp | Teknis |
 | R-15 | Whisper hanya Windows | Fitur tidak merata | Tinggi | Biner per platform (M4) atau sembunyikan dengan jelas | Teknis |
+| R-16 | Automasi UI Flow/Nexa/Muse berubah atau melanggar ketentuan penyedia (FR-21) | Bridge rusak massal; akun pengguna ditandai | Tinggi | Spike dulu (BL-036), opt-in + peringatan, DOM adapter berversi, Higgsfield tetap default | Teknis |
 
 ---
 
@@ -53,6 +54,7 @@ keputusan penting beserta alasannya. Tambahkan entri baru di akhir; jangan mengh
 | Q-08 | Dukungan Linux resmi? | Beban uji | Tentukan setelah macOS stabil |
 | Q-09 | Apakah akan ada versi berbayar (hosted/cloud)? | Model bisnis | Jaga kode inti tetap open source |
 | Q-10 | Bagaimana kebijakan konten (kekerasan, politik, CSAM)? | Hukum & reputasi | Buat pedoman komunitas di M0 |
+| Q-11 | Batas fitur browser bridge (FR-21) antara Bang Story terbuka dan PLANET STORY komersial? | Produk & kerja sama | Sempat disepakati dikembangkan bersama; finalkan batasnya (fitur generik vs nilai jual komersial) sebelum BL-037 |
 
 ---
 

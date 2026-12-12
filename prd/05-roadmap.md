@@ -73,7 +73,7 @@ pembersih aset), NFR-03, NFR-10.
 
 **Tujuan:** aplikasi bisa dicoba dan dipakai tanpa kunci API berbayar.
 
-**Scope:** FR-16 (abstraksi penyedia), FR-17 (mode tanpa kunci), FR-08 (TTS lokal), FR-15 (budget guard),
+**Scope:** FR-16 (abstraksi penyedia), FR-21 spike browser bridge (Flow), FR-17 (mode tanpa kunci), FR-08 (TTS lokal), FR-15 (budget guard),
 NFR-08.
 
 **Exit criteria:**
@@ -88,7 +88,7 @@ NFR-08.
 
 **Tujuan:** kreator rutin bisa memakai aset sendiri dan mengontrol suara per adegan.
 
-**Scope:** FR-08 (per adegan/multi-suara), FR-12 (impor media), FR-09 (SRT impor/ekspor), template intro/outro,
+**Scope:** FR-08 (per adegan/multi-suara), FR-12 (impor media), FR-09 (SRT impor/ekspor), FR-21 browser bridge penuh (Gemini Canvas, Nexa, Muse), template intro/outro,
 brand kit, thumbnail & metadata, pronunciation dictionary.
 
 **Exit criteria:**
@@ -169,6 +169,8 @@ brand kit, thumbnail & metadata, pronunciation dictionary.
 | BL-033 | YouTube OAuth + upload | FR-20 | P3 | M5 | Simpan token aman |
 | BL-034 | Jadwal & status unggahan | FR-20 | P3 | M5 | Antrean |
 | BL-035 | Analytics opt-in | — | P3 | M5 | Jangan default |
+| BL-036 | Spike browser bridge Flow: 1 klip end-to-end (buka tab, isi prompt, unggah lembar karakter, Generate, unduh) | FR-21 | P2 | M2 | Extension + kode baru milik Bang Story; ukur waktu & kegagalan DOM |
+| BL-037 | Browser bridge penuh: Gemini Canvas (gambar/naskah), Nexa (video/narasi), Muse (video) | FR-21 | P2 | M3 | Opt-in per penyedia; token sesi lokal; peringatan risiko akun/ToS |
 
 ---
 
